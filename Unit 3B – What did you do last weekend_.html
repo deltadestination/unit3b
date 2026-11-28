@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Unit 3B – What did you do last weekend?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8ef;--card:#fff;--ink:#1b2a22;--mut:#5b6b61;--g:#2f7d4f;--gl:#dff0e3;--y:#f2b632;--yl:#fff3d1;--ok:#1d7a42;--okb:#d9f2e2;--bad:#b3261e;--badb:#fde4e1;--line:#cfdccf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a14;--card:#1a2820;--ink:#eef5ee;--mut:#9fb3a5;--g:#6fcf92;--gl:#223a2b;--y:#f2b632;--yl:#3a3017;--ok:#7ee0a3;--okb:#1d3a29;--bad:#ff9c92;--badb:#43211e;--line:#2f4538}}
+:root[data-theme="dark"]{--bg:#101a14;--card:#1a2820;--ink:#eef5ee;--mut:#9fb3a5;--g:#6fcf92;--gl:#223a2b;--y:#f2b632;--yl:#3a3017;--ok:#7ee0a3;--okb:#1d3a29;--bad:#ff9c92;--badb:#43211e;--line:#2f4538}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:2rem;line-height:1.1;margin:.2em 0}h2{font-size:1.35rem;margin:1.2em 0 .4em}
+small,.es{display:block;color:var(--mut);font-size:.9em;font-weight:400}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.bar{height:10px;background:var(--gl);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+.hero{background:var(--g);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero .es{color:#e3f3e8}.hero .sc{font-size:3rem;letter-spacing:.2em}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--y);color:#1b2a22;border:0;border-radius:12px;padding:12px 20px;font-weight:900}
+.btn.alt{background:var(--gl);color:var(--ink)}
+input{font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:340px}
+.sp{background:var(--gl);border:0;border-radius:50%;width:38px;height:38px;flex:none;font-size:1.1rem}
+.ln{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vc{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}.vc .em{font-size:2.2rem}
+.vc b{font-size:1.15rem;color:var(--g)}
+.pl{display:flex;flex-wrap:wrap;gap:8px}.pl button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink)}
+.rule{background:var(--yl);border-left:6px solid var(--y);border-radius:10px;padding:10px 14px;margin:10px 0}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}th{background:var(--gl)}
+.wrap{overflow-x:auto}
+.b1,.b2{max-width:88%;padding:8px 12px;border-radius:14px;margin:6px 0}.b1{background:var(--gl)}.b2{background:var(--yl);margin-left:auto}
+.q{border-top:2px dashed var(--line);padding-top:12px;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--badb);border-color:var(--bad)}
+.fb{margin-top:6px;font-size:.95em}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.sm{display:flex;gap:8px;align-items:center;margin:6px 0}.sm .bar{flex:1}
+.pic{font-size:2.4rem}
+</style></head><body><main id="app"></main>
+<script>
+var app=document.getElementById("app"),NAME="",cur=0,SC={};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function say(t,rate){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate||.9;var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function sayAll(a){try{speechSynthesis.cancel();a.forEach(function(t){var u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.speak(u)})}catch(e){}}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+function L(en,es){return '<div class="ln"><button class="sp" data-say="'+esc(en)+'" aria-label="Listen">🔊</button><div><b>'+en+'</b><span class="es">'+es+'</span></div></div>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+var VERBS=[["Started","📖","I started a new book.","Empecé un libro nuevo.","empezó"],["Explored","🧭","They explored a new park in the city.","Exploraron un parque nuevo en la ciudad.","exploró"],["Finished","✅","She finished her favorite TV show.","Ella terminó su programa de TV favorito.","terminó"],["Enjoyed","🎭","He enjoyed the play at the local theater.","Él disfrutó la obra en el teatro local.","disfrutó"],["Baked","🍰","We baked a cake and some cookies.","Horneamos un pastel y unas galletas.","horneó"],["Skipped","⏭️","We skipped the concert because of the rain.","Nos saltamos el concierto por la lluvia.","se saltó"]];
+var PLACES=[["Park","🌳","parque"],["Concert","🎤","concierto"],["Mall","🛍️","centro comercial"],["Café","☕","cafetería"],["Play","🎭","obra de teatro"],["Book","📕","libro"],["TV show","📺","programa de TV"],["Course","💻","curso"]];
+var DIA=[["Hey, how was your weekend?","¡Oye! ¿Cómo estuvo tu fin de semana?"],["It was very busy!","¡Estuvo muy ocupado!"],["Oh, really? What did you do?","¿Ah, sí? ¿Qué hiciste?"],["On Saturday morning, I finished reading a great book.","El sábado por la mañana terminé de leer un gran libro."],["Nice! Did you go out after that?","¡Qué bien! ¿Saliste después de eso?"],["Yes, I explored a new walking path at the park.","Sí, exploré un nuevo sendero para caminar en el parque."],["Sounds fun. Did you do anything else?","Suena divertido. ¿Hiciste algo más?"],["In the afternoon, I baked a chocolate cake with my sister.","Por la tarde horneé un pastel de chocolate con mi hermana."],["Yum! Did you skip your online course?","¡Rico! ¿Te saltaste tu curso en línea?"],["No, I didn’t. I enjoyed my course and studied hard.","No. Disfruté mi curso y estudié mucho."],["Good for you! Did you go anywhere on Sunday?","¡Bien por ti! ¿Fuiste a algún lugar el domingo?"],["Yes, I went to a concert with some friends. It was amazing!","Sí, fui a un concierto con unos amigos. ¡Fue increíble!"],["Cool! What did you do after the concert?","¡Genial! ¿Qué hiciste después del concierto?"],["I started a new TV show at home. It was a fun weekend!","Empecé una nueva serie en casa. ¡Fue un fin de semana divertido!"]];
+
+/* Q: [en, es, correct, [wrong,wrong], explanation] */
+var QZ=[
+[["I ___ a new course this week.","Yo ___ un curso nuevo esta semana.","started",["skipped","finished"],"“Started” = empezó. Un curso nuevo se empieza; no se “termina” ni se “salta” si apenas es nuevo."],
+["We ___ the concert because we were tired.","Nos ___ el concierto porque estábamos cansados.","skipped",["enjoyed","explored"],"“Skipped” = nos saltamos / no fuimos. Si estás cansado, te saltas el evento."],
+["She ___ a banana cake yesterday.","Ella ___ un pastel de banana ayer.","baked",["explored","skipped"],"“Baked” = horneó. Los pasteles se hornean (bake → baked)."],
+["They ___ the new café near the theater.","Ellos ___ la nueva cafetería cerca del teatro.","explored",["baked","finished"],"“Explored” = exploraron. Se explora un lugar nuevo."],
+["He ___ the last episode of the TV show.","Él ___ el último episodio del programa.","finished",["explored","baked"],"“Finished” = terminó. El último episodio se termina de ver."],
+["What does “skipped” mean?","¿Qué significa “skipped”?","saltarse",["disfrutar","hornear"],"“Skip” = saltarse algo, no hacerlo. Ej.: We skipped the concert."],
+["I started… → ?","Empecé… → ?","a book about space.",["the park because it rained.","the concert, it was great!"],"Empecé un libro sobre el espacio (a book about space)."]],
+[["___ she start the course?","¿___ ella el curso?","Did",["Does","Was"],"Para preguntas en pasado simple usamos “Did” + sujeto + verbo base."],
+["Did they attend the concert? →","¿Asistieron ellos al concierto? →","Yes, they did.",["Yes, they were.","Yes, they do."],"La respuesta corta repite “did”: Yes, they did. / No, they didn’t."],
+["Did you enjoy the party? →","¿Disfrutaste la fiesta? →","No, I didn’t.",["No, I don’t.","No, I wasn’t."],"“No, I didn’t.” es la respuesta negativa corta en pasado."],
+["Did Tom ___ the class yesterday?","¿Tom ___ a la clase ayer?","attend",["attended","attends"],"Después de “Did” el verbo va en forma base, sin -ed: Did Tom attend…?"],
+["Choose the correct question.","Elige la pregunta correcta.","Did you finish the project?",["Did you finished the project?","You did finish the project?"],"Orden: Did + you + verbo base (finish) + resto. Sin -ed."],
+["Q: What ___ she cook? A: She cooked pasta.","P: ¿Qué ___ ella? R: Cocinó pasta.","did",["does","was"],"Las preguntas con WH- también usan “did” + verbo base."],
+["Who did Jim call? →","¿A quién llamó Jim? →","He called his new neighbor.",["He calling his new neighbor.","He did called his neighbor."],"La respuesta usa el verbo en pasado: called."],
+["How did you sleep? →","¿Cómo dormiste? →","Not so well. It was noisy.",["Yes, I did. It was noisy.","At 9 p.m., it was noisy."],"“How” pregunta la manera o el estado, no sí/no ni la hora."]],
+[["She started a new book.","Ella empezó un libro nuevo.","False",["True"],"Falso: she finished her book (terminó su libro)."],
+["I finished reading a great book on Saturday morning.","Terminé de leer un gran libro el sábado por la mañana.","True",["False"],"Verdadero: “On Saturday morning, I finished reading a great book.”"],
+["He baked a chocolate cake with his brother.","Horneó un pastel de chocolate con su hermano.","False",["True"],"Falso: lo horneó con su hermana (with my sister)."],
+["He skipped his online course.","Se saltó su curso en línea.","False",["True"],"Falso: “No, I didn’t.” Disfrutó su curso y estudió mucho."],
+["What did he start at home?","¿Qué empezó en casa?","A new TV show",["A new book","A new course"],"Al final dice: “I started a new TV show at home.”"],
+["Where did he go on Sunday?","¿A dónde fue el domingo?","To a concert",["To a café","To the mall"],"“I went to a concert with some friends.”"]],
+[["Last weekend, Pete ___ a park with his family.","El fin de semana pasado, Pete ___ un parque con su familia.","explored",["explore","exploring"],"Pasado simple: explore + d = explored. “Last weekend” indica pasado."],
+["Sally ___ to her mom at a café.","Sally ___ con su mamá en una cafetería.","talked",["talks","talking"],"talk + ed = talked."],
+["Jack ___ his book last weekend.","Jack ___ su libro el fin de semana pasado.","finished",["finish","finishing"],"finish + ed = finished."],
+["Choose the correct question to ask a partner.","Elige la pregunta correcta para tu compañero.","Did you go anywhere?",["Did you went anywhere?","You did go anywhere?"],"Did + sujeto + verbo base (go). “Went” no se usa después de did."],
+["Alicia didn’t watch anything. → Report:","Alicia no vio nada. → Reporta:","She didn’t watch anything.",["She didn’t watched anything.","She not watch anything."],"Negativo: didn’t + verbo base (watch)."],
+["What did you like about last weekend?","¿Qué te gustó del fin de semana pasado?","The weather. It was sunny.",["Yes, I did. It was sunny.","At the park. It was sunny."],"“What did you like about…?” se responde con una cosa: the food, the company, the weather."]],
+[["Carla cooked dinner and cleaned.","Carla cocinó la cena y limpió.","True",["False"],"Verdadero: “I cleaned and cooked dinner.”"],
+["Mateo visited his grandparents and studied English.","Mateo visitó a sus abuelos y estudió inglés.","False",["True"],"Falso: visitó a sus primos (cousins), bailaron y jugaron."],
+["Sofia went out to a restaurant.","Sofia salió a un restaurante.","False",["True"],"Falso: caminó en el parque y pidió comida (ordered food) a domicilio."],
+["Luis baked cookies and texted his friends.","Luis horneó galletas y escribió a sus amigos.","True",["False"],"Verdadero. Pero quemó dos (he burned two)."],
+["Put in order: lunch / cook / you / Did / ?","Ordena: lunch / cook / you / Did / ?","Did you cook lunch?",["Did you cooked lunch?","You did cook lunch?"],"Did + you + cook (base) + lunch."],
+["Put in order: weekend / did / watch / What / you / on / the / ?","Ordena la pregunta.","What did you watch on the weekend?",["What you did watch on the weekend?","What did you watched on the weekend?"],"WH- + did + sujeto + verbo base + resto."]],
+[["Did you ___ an online workshop?","¿___ a un taller en línea?","attend",["attended","attends"],"Did + verbo base: attend."],
+["I joined a 30-minute ___ on Saturday morning.","Me uní a una ___ de 30 minutos el sábado por la mañana.","design class",["livestream","video game"],"Una clase de diseño (design class) se toma, se une uno a ella."],
+["I watched a ___ about home cooking on Sunday.","Vi una ___ sobre cocina casera el domingo.","livestream",["design class","video game"],"Se “ve” una transmisión en vivo (livestream)."],
+["Yes, I ___ my friend at a café near my house.","Sí, ___ a mi amigo en una cafetería cerca de mi casa.","met",["meet","meeted"],"Meet es irregular: meet → met."],
+["I ___ at a café and texted my manager.","Yo ___ en una cafetería y le escribí a mi jefe.","worked",["work","works"],"work + ed = worked."],
+["I posted a photo and answered comments on ___.","Publiqué una foto y respondí comentarios en ___.","social media",["design class","livestream"],"Las fotos y comentarios se publican en redes sociales."],
+["I relaxed at home and played a ___ on my phone.","Me relajé en casa y jugué un ___ en mi teléfono.","video game",["social media","livestream"],"Se juega un videojuego (video game)."],
+["Choose a good new question.","Elige una buena pregunta nueva.","Did you visit your grandparents?",["Did you visited your grandparents?","You visit your grandparents?"],"Did + you + visit (base)."]]
+];
+
+var S=[];
+S.push({n:"Vocabulary",i:"📚",f:function(){
+ var h='<div class="hero"><div class="sc">🌳🚴🧺</div><h2 style="margin:.2em 0">Look at the photo. Discuss.</h2><span class="es">Mira la foto. Conversa.</span><p>Where are the people? What are they doing? Do you and your friends or family members ever do similar activities?<span class="es">¿Dónde está la gente? ¿Qué hacen? ¿Tú, tus amigos o familiares hacen actividades parecidas?</span></p><button class="sp" data-say="Where are the people? What are they doing? Do you and your friends or family members ever do similar activities?">🔊</button> <span>The people are in a park in Munich. They ride bikes and relax on the grass.<span class="es">La gente está en un parque en Múnich. Andan en bici y descansan en el pasto.</span></span></div>';
+ h+='<h2>Common weekend activities</h2><span class="es">Actividades comunes del fin de semana — toca 🔊 para escuchar</span><p>These verbs are in the <b>simple past</b>: they tell what happened before now.<span class="es">Estos verbos están en pasado simple: dicen lo que pasó antes de ahora.</span></p><div class="grid">';
+ VERBS.forEach(function(v){h+='<div class="vc"><span class="em">'+v[1]+'</span> <button class="sp" data-say="'+v[0]+'. '+esc(v[2])+'">🔊</button><br><b>'+v[0]+'</b><span class="es">'+v[4]+'</span><div>'+v[2]+'<span class="es">'+v[3]+'</span></div></div>'});
+ h+='</div><h2>Places to go, things to enjoy</h2><span class="es">Lugares para ir, cosas para disfrutar</span><div class="pl">';
+ PLACES.forEach(function(p){h+='<button data-say="'+p[0]+'">'+p[1]+' '+p[0]+'<small>'+p[2]+'</small></button>'});
+ return h+'</div>'},q:0});
+S.push({n:"Grammar",i:"✍️",f:function(){
+ var h='<div class="rule"><b>Usage:</b> The simple past of regular verbs in yes/no and information questions asks about actions or events that happened before now.<span class="es">Uso: El pasado simple de verbos regulares en preguntas de sí/no y de información pregunta por acciones o eventos que ocurrieron antes de ahora.</span></div>';
+ h+='<h2>Yes / No questions</h2><span class="es">Preguntas de sí / no</span><div class="rule"><b>Did + subject + base verb?</b><span class="es">Did + sujeto + verbo en forma base (sin -ed)</span></div>';
+ [["Did she start the course?","¿Empezó ella el curso?","Yes, she did. / No, she didn’t.","Sí, empezó. / No, no empezó."],["Did they attend the concert?","¿Asistieron al concierto?","Yes, they did. / No, they didn’t.","Sí. / No."],["Did you enjoy the party?","¿Disfrutaste la fiesta?","Yes, I did. / No, I didn’t.","Sí. / No."],["Did it end early?","¿Terminó temprano?","Yes, it did. / No, it didn’t.","Sí. / No."]].forEach(function(r){h+='<div class="card">'+L(r[0],r[1])+L(r[2],r[3])+'</div>'});
+ h+='<h2>WH- questions</h2><span class="es">Preguntas con WH- (qué, dónde, quién, por qué, cuándo, cómo)</span><div class="rule"><b>WH- word + did + subject + base verb?</b></div>';
+ [["What did he bake?","¿Qué horneó?","He baked a chocolate cake.","Horneó un pastel de chocolate."],["Where did you study?","¿Dónde estudiaste?","At the library!","¡En la biblioteca!"],["Who did she call?","¿A quién llamó?","She called her mom.","Llamó a su mamá."],["Why did you skip class?","¿Por qué te saltaste la clase?","I was so tired.","Estaba muy cansado."],["When did they finish the book?","¿Cuándo terminaron el libro?","I think they finished it in June.","Creo que lo terminaron en junio."],["How did it end?","¿Cómo terminó?","It ended well.","Terminó bien."]].forEach(function(r){h+='<div class="card">'+L(r[0],r[1])+L(r[2],r[3])+'</div>'});
+ h+='<div class="rule"><b>Spelling tips:</b> start → started · bake → baked (ends in e: +d) · study → studied · irregular: go → went, meet → met.<span class="es">Ortografía: la mayoría suma -ed; si termina en e solo -d; consonante + y cambia a -ied; irregulares: go → went, meet → met.</span></div>';
+ return h},q:1});
+S.push({n:"Time to Listen",i:"🎧",f:function(){
+ var h='<p>Listen to the conversation and read along.<span class="es">Escucha la conversación y léela.</span></p><button class="btn" id="pa">▶ Play the whole conversation</button><div class="card">';
+ DIA.forEach(function(d,i){h+=L((i%2?"B: ":"A: ")+d[0],d[1])});
+ return h+'</div>'},q:2,after:function(){document.getElementById("pa").onclick=function(){sayAll(DIA.map(function(d){return d[0]}))}}});
+S.push({n:"Time to Talk",i:"🗣️",f:function(){
+ var h='<h2>What did they do last weekend?</h2><span class="es">¿Qué hicieron el fin de semana pasado?</span><div class="grid">';
+ [["🧁","Cecilia / bake a cake","Last weekend, Cecilia baked a cake.","El fin de semana pasado, Cecilia horneó un pastel."],["☕","Sally / talk to her mom at a café","Last weekend, Sally talked to her mom at a café.","Sally habló con su mamá en una cafetería."],["🔭","Pete / explore a park with his family","Last weekend, Pete explored a park with his family.","Pete exploró un parque con su familia."],["📖","Jack / finish his book","Last weekend, Jack finished his book.","Jack terminó su libro."]].forEach(function(c){h+='<div class="vc"><span class="pic">'+c[0]+'</span><small>'+c[1]+'</small>'+L(c[2],c[3])+'</div>'});
+ h+='</div><h2>Sentence starters</h2><span class="es">Para empezar tus frases</span><div class="pl">';
+ [["I went to…","Fui a…"],["I started…","Empecé…"],["I finished…","Terminé…"],["I skipped…","Me salté…"],["I explored…","Exploré…"],["I baked…","Horneé…"],["I enjoyed…","Disfruté…"],["I visited…","Visité…"],["I cooked…","Cociné…"]].forEach(function(s){h+='<button data-say="'+s[0]+'">'+s[0]+'<small>'+s[1]+'</small></button>'});
+ h+='</div><h2>Ask your partner</h2><span class="es">Pregúntale a tu compañero</span><div class="card">'+L("What did you do last weekend?","¿Qué hiciste el fin de semana pasado?")+L("Did you go anywhere?","¿Fuiste a algún lugar?")+L("Did you watch, play, or study anything?","¿Viste, jugaste o estudiaste algo?")+L("What did you like about last weekend? The food, the company, or the weather?","¿Qué te gustó del fin de semana pasado? ¿La comida, la compañía o el clima?")+'</div><h2>Report to the class</h2><span class="es">Cuenta a la clase lo que dijo tu compañero</span><div class="rule">'+L("Alicia watched a movie and visited her grandma. She didn’t watch anything, but she played video games. What she liked about last weekend was the food.","Alicia vio una película y visitó a su abuela. No vio nada más, pero jugó videojuegos. Lo que le gustó del fin de semana fue la comida.")+'</div>';
+ return h},q:3});
+S.push({n:"Time to Read",i:"📖",f:function(){
+ var h='<h2>Put the words in order</h2><span class="es">Ordena las palabras</span><div class="card">'+L("Did you cook lunch? — Yes, I did. I cooked pasta.","¿Cocinaste el almuerzo? — Sí. Cociné pasta.")+L("What did you watch on the weekend?","¿Qué viste el fin de semana?")+L("Did you study English?","¿Estudiaste inglés?")+L("Where did you walk on Saturday?","¿Dónde caminaste el sábado?")+'</div><h2>Conversation 1: Sofia and Carla</h2><span class="es">Conversación 1</span>';
+ var c1=[["Hey Carla! What did you do this weekend?","¡Hola Carla! ¿Qué hiciste este fin de semana?"],["Hi Sofia! I cleaned and cooked dinner.","¡Hola Sofia! Limpié y cociné la cena."],["Nice! What did you cook?","¡Qué bien! ¿Qué cocinaste?"],["I made vegetable soup. It was tasty!","Hice sopa de verduras. ¡Estuvo rica!"],["Did you visit friends?","¿Visitaste amigos?"],["No, I stayed home and watched a movie. What about you?","No, me quedé en casa y vi una película. ¿Y tú?"],["I walked at the park and I ordered food!","¡Caminé en el parque y pedí comida!"],["What a shame!","¡Qué lástima!"]];
+ h+='<div class="card">';c1.forEach(function(d,i){h+='<div class="b'+(i%2?2:1)+'">'+L(d[0],d[1])+'</div>'});
+ h+='</div><h2>Conversation 2: Luis and Mateo</h2><span class="es">Conversación 2</span><div class="card">';
+ [["Hi Mateo! Did you do anything fun this weekend?","¡Hola Mateo! ¿Hiciste algo divertido este fin de semana?"],["Hi Luis! I visited my cousins. We danced and played games.","¡Hola Luis! Visité a mis primos. Bailamos y jugamos juegos."],["That sounds great! How about you? What did you do?","¡Suena genial! ¿Y tú? ¿Qué hiciste?"],["I texted some friends, watched a show on Netflix, and baked cookies.","Les escribí a unos amigos, vi una serie en Netflix y horneé galletas."],["Yum! Did they taste good?","¡Rico! ¿Estaban buenas?"],["Yes, but I burned two 😢","Sí, pero quemé dos 😢"]].forEach(function(d,i){h+='<div class="b'+(i%2?2:1)+'">'+L(d[0],d[1])+'</div>'});
+ return h+'</div>'},q:4});
+S.push({n:"Time to Write",i:"✏️",f:function(){
+ var h='<h2>Word bank</h2><span class="es">Banco de palabras</span><div class="pl">';
+ [["met","conocí/me reuní"],["texted","escribí un mensaje"],["video game","videojuego"],["social media","redes sociales"],["attend","asistir"],["go","ir"],["design class","clase de diseño"],["worked","trabajé"],["livestream","transmisión en vivo"]].forEach(function(w){h+='<button data-say="'+w[0]+'">'+w[0]+'<small>'+w[1]+'</small></button>'});
+ h+='</div><h2>Model answers</h2><span class="es">Ejemplos para completar</span><div class="card">'+L("Did you attend an online workshop? — Yes, I joined a 30-minute design class on Saturday morning.","¿Asististe a un taller en línea? — Sí, me uní a una clase de diseño de 30 minutos el sábado por la mañana.")+L("What did you watch online? — I watched a livestream about home cooking on Sunday afternoon.","¿Qué viste en línea? — Vi una transmisión sobre cocina casera el domingo por la tarde.")+L("Did you meet anyone in person? — Yes, I met my friend at a café near my house.","¿Conociste a alguien en persona? — Sí, me reuní con mi amigo en una cafetería cerca de mi casa.")+L("I relaxed at home and played a video game on my phone.","Me relajé en casa y jugué un videojuego en mi teléfono.")+'</div><h2>Interview script</h2><span class="es">Guion de entrevista — practica con un compañero</span><div class="card">'+L("You: Hi! How was your weekend?","Tú: ¡Hola! ¿Cómo estuvo tu fin de semana?")+L("Partner: Hi! It was great.","Compañero: ¡Hola! Estuvo genial.")+L("You: Did you go to a restaurant?","Tú: ¿Fuiste a un restaurante?")+L("You: Where did you go on Sunday?","Tú: ¿A dónde fuiste el domingo?")+L("You: Sounds interesting!","Tú: ¡Suena interesante!")+'</div><p>Now write 4 new questions of your own in your notebook and ask a classmate.<span class="es">Ahora escribe 4 preguntas nuevas en tu cuaderno y hazlas a un compañero.</span></p>';
+ return h},q:5});
+
+function start(){app.innerHTML='<div class="hero"><div class="sc">🌳🚴🧺</div><h1>Unit 3B<br>What did you do last weekend?</h1><span class="es">Unidad 3B: ¿Qué hiciste el fin de semana pasado?</span></div><div class="card"><h2>What’s your name?</h2><span class="es">¿Cómo te llamas?</span><p><input id="nm" placeholder="Your name / Tu nombre" maxlength="40"></p><button class="btn" id="go">Start / Empezar</button></div>';
+ document.getElementById("go").onclick=function(){var v=document.getElementById("nm").value.trim();if(!v){document.getElementById("nm").focus();return}NAME=v;cur=0;SC={};show()};}
+function show(){var s=S[cur];window.scrollTo(0,0);
+ app.innerHTML='<div class="top"><b>'+s.i+' '+s.n+'</b> <span class="es" style="display:inline">· '+(cur+1)+' / '+S.length+' · '+esc(NAME)+'</span><div class="bar"><i style="width:'+(cur/S.length*100)+'%"></i></div></div>'+s.f()+'<h2>Practice <span class="es" style="display:inline">/ Practica</span></h2><div id="qz"></div><p id="nx"></p>';
+ if(s.after)s.after();quiz(s.q)}
+function quiz(k){var qs=QZ[k],done=0,ok=0,box=document.getElementById("qz");
+ qs.forEach(function(q,qi){var d=document.createElement("div");d.className="card q";
+  d.innerHTML='<div class="ln"><button class="sp" data-say="'+esc(q[0].replace(/___/g,"blank"))+'">🔊</button><div><b>'+(qi+1)+'. '+q[0]+'</b><span class="es">'+q[1]+'</span></div></div>';
+  var os=shuffle([q[2]].concat(q[3])),fb=document.createElement("div");fb.className="fb";
+  os.forEach(function(o){var b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=function(){
+   if(d.dataset.done)return;d.dataset.done=1;done++;var right=o===q[2];if(right)ok++;
+   [].forEach.call(d.querySelectorAll(".opt"),function(x){if(x.textContent===q[2])x.classList.add("ok");else if(x===b)x.classList.add("no")});
+   fb.className="fb "+(right?"ok":"no");fb.innerHTML=(right?"✅ Correct! / ¡Correcto!":"❌ Not quite / Casi. Correct: <b>"+esc(q[2])+"</b>")+"<br>"+q[4];
+   if(right)say("Correct!");
+   if(done===qs.length){SC[k]={c:ok,t:qs.length};var n=document.getElementById("nx");n.innerHTML='<div class="card"><b>'+esc(NAME)+', '+ok+' / '+qs.length+'</b><span class="es">'+(ok>=qs.length*.7?"¡Muy bien!":"Repasa la lección y vuelve a intentarlo si quieres.")+'</span></div><button class="btn" id="n">'+(cur<S.length-1?"Next / Siguiente ▶":"See my results / Ver mis resultados")+'</button>';
+    document.getElementById("n").onclick=function(){if(cur<S.length-1){cur++;show()}else end()};n.scrollIntoView({behavior:"smooth",block:"center"})}};d.appendChild(b)});
+  d.appendChild(fb);box.appendChild(d)})}
+function end(){var c=0,t=0,rows="";S.forEach(function(s,i){var r=SC[s.q]||{c:0,t:1};c+=r.c;t+=r.t;rows+='<div class="sm"><span style="width:150px">'+s.i+' '+s.n+'</span><div class="bar"><i style="width:'+r.c/r.t*100+'%"></i></div><b>'+r.c+'/'+r.t+'</b></div>'});
+ var p=Math.round(c/t*100),m=p>=85?["Excellent! You’re ready for the next unit.","¡Excelente! Estás listo para la siguiente unidad."]:p>=60?["Good job! Review the parts with lower scores.","¡Buen trabajo! Repasa las partes con menor puntaje."]:["Keep practicing! Read the lessons again and try again.","¡Sigue practicando! Lee otra vez las lecciones e inténtalo de nuevo."];
+ window.scrollTo(0,0);app.innerHTML='<div class="hero"><div class="sc">🏆</div><h1>How are we doing, '+esc(NAME)+'?</h1><span class="es">¿Qué tal vamos, '+esc(NAME)+'?</span><h1>'+c+' / '+t+' · '+p+'%</h1></div><div class="card">'+rows+'</div><div class="card">'+L(m[0],m[1])+'</div><button class="btn" onclick="start()">Start again / Empezar de nuevo</button>';say(m[0])}
+start();
+</script></body></html>
